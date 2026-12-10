@@ -9,54 +9,99 @@
 <link rel="canonical" href="https://v1check.qcqm.com/terms/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-/* Text on light: ink 17.8:1, grey #5E636B 5.4:1, green #0B7A3E 4.9:1. On dark: 7:1 or better. */
+/* Light: paper bg, ink 17.8:1, grey #5E636B 5.4:1, green #0B7A3E 4.9:1, amber #8A5A00 5.3:1. Dark: all 7:1 or better. */
 :root{
-  --bg:#F4F4F0; --fg:#0F1012; --muted:#5E636B; --card:#FFFFFF; --line:#D9D9D3;
-  --accent:#0B7A3E; --fill:#3DDC84;
+  --bg:#F4F4F0; --fg:#0F1012; --muted:#5E636B; --lede:#3A3E45; --accent:#0B7A3E; --amber:#8A5A00;
+  --line:#D9D9D3; --num:#DEDED8; --rw:#E6E6E0; --rw-dash:#C4C4BD; --rw-v1:#0B7A3E;
+  --p-bg:#0F1012; --p-fg:#F4F4F0; --p-muted:#9A9EA6; --p-accent:#3DDC84; --p-amber:#FFB23E; --p-ring:#5E636B; --p-done:#3DDC84;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0F1012; --fg:#F4F4F0; --muted:#9A9EA6; --card:#17181B; --line:#2A2C31; --accent:#3DDC84}
+  :root{
+    --bg:#0F1012; --fg:#F4F4F0; --muted:#9A9EA6; --lede:#B8BCC4; --accent:#3DDC84; --amber:#FFB23E;
+    --line:#2A2C31; --num:#2A2C31; --rw:#17181B; --rw-dash:#3A3D44; --rw-v1:#3DDC84;
+    --p-bg:#F4F4F0; --p-fg:#0F1012; --p-muted:#5E636B; --p-accent:#0B7A3E; --p-amber:#8A5A00; --p-ring:#C9C9C4; --p-done:#3DDC84;
+  }
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{background:var(--bg);font-size:17px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 -apple-system,system-ui,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,"SF Pro Text",system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--accent)}
-a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:5;background:var(--bg);color:var(--fg);padding:8px 12px;border:2px solid var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,min(40px,5vw),env(safe-area-inset-left));padding-right:max(20px,min(40px,5vw),env(safe-area-inset-right))}
+h1,h2,h3,p,ul{margin:0}
 
-header{display:flex;align-items:center;justify-content:space-between;padding-top:max(16px,env(safe-area-inset-top))}
-.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none}
-.brand img{width:36px;height:36px;flex:none;display:block}
-.brand span{font:600 1.5rem/1 ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
-nav{display:flex;gap:14px}
-nav a{color:var(--muted);text-decoration:none;font-size:.9412rem;padding:10px 4px}
-nav a:hover{color:var(--fg)}
+header.top{padding-top:max(32px,env(safe-area-inset-top));padding-bottom:32px;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:15px}
+.mark{color:var(--fg);text-decoration:none;font-weight:600;letter-spacing:.02em}
+header nav{display:flex;gap:4px 24px;flex-wrap:wrap}
+header nav a{color:var(--muted);text-decoration:none;padding:10px 0}
+header nav a:hover{color:var(--fg)}
 
-h1{font:700 clamp(2.1rem,7vw,3.4rem)/1.08 -apple-system,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
-h2{font:650 clamp(1.5rem,4.5vw,2rem)/1.15 -apple-system,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 12px}
-h3{font:600 1.1765rem/1.3 -apple-system,system-ui,sans-serif;margin:0 0 4px}
-p{margin:0 0 12px;color:var(--muted)}
-.lede{font-size:1.1765rem;max-width:34em}
-.note{font-size:.8824rem}
-section{padding:56px 0 8px}
-.hero{padding-top:48px}
+/* Home */
+.hero{position:relative;padding-top:64px}
+.runway{position:absolute;right:0;top:24px;width:min(44vw,520px);height:auto;opacity:.9}
+.rw-bed{fill:var(--rw)}.rw-dash{stroke:var(--rw-dash)}.rw-v1{stroke:var(--rw-v1)}
+.hero h1{position:relative;font-size:clamp(24px,7.4vw,112px);line-height:.95;letter-spacing:-.045em;font-weight:700}
+.hero h1 span{white-space:nowrap}
+.hero-row{position:relative;margin-top:max(56px,calc(min(44vw,520px)*.7 - 14vw - 24px));display:flex;gap:32px 40px;flex-wrap:wrap;align-items:flex-end}
+.lede{flex:0 1 30em;min-width:0;font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:var(--lede)}
+.store{font-size:18px;color:var(--fg);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px}
+.store:hover{color:var(--accent)}
 
-.features{display:grid;gap:16px;list-style:none;margin:20px 0 0;padding:0}
-@media (min-width:760px){.features{grid-template-columns:repeat(3,1fr)}}
-.features li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;border-top:3px solid var(--fill)}
-.features p{margin:0}
+.chapter{padding-top:clamp(96px,14vw,160px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px clamp(32px,6vw,80px)}
+#how{padding-top:clamp(112px,16vw,200px)}
+.chapter .n{font-size:clamp(72px,10vw,120px);line-height:.8;font-weight:700;color:var(--num)}
+.chapter.flip .n{order:2}
+.chapter h2{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.02em}
+.chapter p.body{margin-top:18px;font-size:19px;line-height:1.6;color:var(--muted)}
+.chapter .items{margin-top:40px;font-size:clamp(22px,3vw,34px);line-height:1.3;font-weight:600}
+.items .pri{color:var(--amber)}.items .rest{color:var(--muted)}
 
-/* Text pages (support, privacy) */
-.page{max-width:40em;padding-top:40px}
-.page h1{font-size:clamp(1.9rem,6vw,2.6rem)}
-.page h2{font-size:1.3rem;margin-top:28px}
-.page ul{color:var(--muted);padding-left:20px;margin:0 0 12px}
-.page li{margin-bottom:6px}
-.page .date{font-size:.8824rem}
-.faq h3{margin-top:22px}
-.back{display:inline-block;margin-top:24px}
+.panel-sec{padding-top:clamp(96px,14vw,160px)}
+.panel{border-radius:4px;background:var(--p-bg);color:var(--p-fg);padding:clamp(32px,6vw,80px);display:flex;gap:40px 48px;flex-wrap:wrap;align-items:center}
+.panel>div{flex:1 1 320px;min-width:0}
+.panel .now{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--p-accent)}
+.panel .big{margin-top:6px;font-size:clamp(48px,6vw,80px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.panel .when{margin-top:8px;font-size:20px;color:var(--p-muted)}
+.rows{font-size:22px;line-height:2.1}
+.rows p{display:flex;gap:16px;align-items:center}
+.dot{width:22px;height:22px;border-radius:11px;flex:none;border:2px solid var(--p-ring)}
+.dot.pri{border:2.5px solid var(--p-amber)}
+.dot.done{background:var(--p-done);border-color:var(--p-done)}
+.rows .ticked{color:var(--p-muted);text-decoration:line-through}
+
+.privacy-line{padding-top:clamp(112px,16vw,200px)}
+.privacy-line .big{max-width:18ch;font-size:clamp(34px,6vw,84px);line-height:1;letter-spacing:-.03em;font-weight:700}
+.three{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 40px;font-size:18px;line-height:1.6;color:var(--muted)}
+
+/* Support, Privacy, Terms */
+.page:focus{outline:none}
+.page{max-width:760px;margin:0 auto;padding-top:16px}
+.page h1{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.035em;font-weight:700}
+.page .intro{margin-top:16px;font-size:19px;line-height:1.55;color:var(--muted)}
+.page .date{margin-top:12px;font-size:15px;color:var(--muted)}
+.page .gap{margin-top:72px}
+.label{margin:40px 0 4px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.list{border-top:1px solid var(--line)}
+.glance p{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg);flex-wrap:wrap}
+.glance p span{color:var(--muted);text-align:right}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;min-height:54px;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:19px;font-weight:600;color:var(--fg)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"›";flex:none;color:var(--muted);font-size:24px;line-height:1;font-weight:400}
+details[open]>summary::after{transform:rotate(90deg)}
+.fold{padding:0 0 20px;color:var(--muted)}
+.fold p,.fold ul{margin:0 0 12px}
+.fold>:last-child{margin-bottom:0}
+.fold ul{padding-left:20px}
+.fold li{margin-bottom:6px}
+.fold strong{color:var(--fg)}
+.page .short{margin-top:28px;color:var(--fg)}
+.page .after{margin-top:24px;color:var(--muted)}
+.back{display:inline-block;margin-top:28px}
 
 /* With JS, show one view at a time; without JS, all render in order. */
 html.js [data-view]{display:none}
@@ -64,11 +109,12 @@ html.js[data-route="home"] [data-view="home"],
 html.js[data-route="support"] [data-view="support"],
 html.js[data-route="privacy"] [data-view="privacy"]{display:block}
 
-footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between;margin-top:64px;padding-top:20px;
-  padding-bottom:max(40px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:.9412rem}
-footer .by{display:flex;align-items:center;gap:12px}
-footer .qcqm{width:40px;height:40px;flex:none;margin:10px 0}
-footer a{color:var(--muted)}
+footer.foot{padding-top:clamp(96px,14vw,200px);padding-bottom:max(48px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.big-word{font-size:clamp(40px,8vw,120px);line-height:.9;font-weight:700;letter-spacing:-.04em;color:var(--num)}
+.foot-links{font-size:14px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.foot-links a{color:var(--muted);display:inline-block;padding:10px 2px}
+.foot-links a:hover{color:var(--fg)}
+.foot-links .qcqm{width:24px;height:24px;flex:none}
 .tile-dark{display:none}
 @media (prefers-color-scheme:dark){.tile-light{display:none}.tile-dark{display:block}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -77,25 +123,20 @@ footer a{color:var(--muted)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<header>
-  <a class="brand" href="/" aria-label="V1 Check home">
-    <img src="/v1check-mark.svg" width="36" height="36" alt="">
-    <span>V1 Check</span>
-  </a>
-  <nav aria-label="Site"><a href="/#support">Support</a> <a href="/#privacy">Privacy</a></nav>
+<header class="top">
+  <a class="mark" href="/" aria-label="V1 Check home">V1 CHECK</a>
+  <nav aria-label="Site"><a href="/#how">How</a><a href="/#privacy">Privacy</a><a href="/#support">Support</a></nav>
 </header>
-
 <main id="main">
 <article class="page" aria-labelledby="terms-title">
   <h1 id="terms-title">Terms of use</h1>
   <p class="date">Last updated 9 December 2026</p>
-  <p><strong>In short: V1 Check is free to use, with one active place. V1 Check Pro is an optional subscription that adds unlimited places and iCloud sync.</strong></p>
+  <p class="short"><strong>In short: V1 Check is free to use, with one active place. V1 Check Pro is an optional subscription that adds unlimited places and iCloud sync.</strong></p>
 
-  <h2>Licence</h2>
-  <p>V1 Check is licensed to you under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard Licensed Application End User License Agreement</a>. These terms add the details of V1 Check Pro.</p>
-
-  <h2>V1 Check Pro</h2>
-  <p>V1 Check Pro is an auto-renewing subscription, billed monthly or yearly. Prices are shown in the app before you buy, and may differ by country. Pro adds unlimited places and iCloud sync between your iPhones. Without Pro, V1 Check still works, with one active place and your lists saved on that iPhone only.</p>
+  <h2 class="label">IN FULL</h2>
+  <div class="list">
+<details open><summary>Licence</summary><div class="fold"><p>V1 Check is licensed to you under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's standard Licensed Application End User License Agreement</a>. These terms add the details of V1 Check Pro.</p></div></details>
+<details open><summary>V1 Check Pro</summary><div class="fold"><p>V1 Check Pro is an auto-renewing subscription, billed monthly or yearly. Prices are shown in the app before you buy, and may differ by country. Pro adds unlimited places and iCloud sync between your iPhones. Without Pro, V1 Check still works, with one active place and your lists saved on that iPhone only.</p>
   <ul>
     <li><strong>Free trial.</strong> The yearly plan starts with a one-week free trial. If you don't cancel before it ends, it becomes a paid yearly subscription.</li>
     <li><strong>Payment.</strong> Payment is charged to your Apple Account when you confirm the purchase, or when the free trial ends.</li>
@@ -104,30 +145,20 @@ footer a{color:var(--muted)}
     <li><strong>Refunds.</strong> Apple handles payments and refunds. Ask through <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</li>
     <li><strong>Family Sharing.</strong> V1 Check Pro can be shared with your family group.</li>
     <li><strong>Restore.</strong> If you reinstall or change iPhone, use Restore purchases in Settings.</li>
-  </ul>
-
-  <h2>If your subscription ends</h2>
-  <p>Nothing is deleted. Extra places are paused and keep their settings, and they come back when you subscribe again. iCloud sync stops from the next time you open V1 Check, and your lists stay on each iPhone.</p>
-
-  <h2>Using V1 Check</h2>
-  <p>V1 Check is a reminder tool, and reminders can be late or missed, for example when location access is off or a phone is in low power mode. Don't rely on it alone for anything safety-critical. It is provided as it is, without warranty, to the extent the law allows.</p>
-
-  <h2>Changes</h2>
-  <p>If these terms change, we will update this page and the date above.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about these terms: <a href="mailto:contact@qcqm.com">contact@qcqm.com</a>. See also the <a href="/#privacy">privacy policy</a>.</p>
+  </ul></div></details>
+<details open><summary>If your subscription ends</summary><div class="fold"><p>Nothing is deleted. Extra places are paused and keep their settings, and they come back when you subscribe again. iCloud sync stops from the next time you open V1 Check, and your lists stay on each iPhone.</p></div></details>
+<details open><summary>Using V1 Check</summary><div class="fold"><p>V1 Check is a reminder tool, and reminders can be late or missed, for example when location access is off or a phone is in low power mode. Don't rely on it alone for anything safety-critical. It is provided as it is, without warranty, to the extent the law allows.</p></div></details>
+<details open><summary>Changes</summary><div class="fold"><p>If these terms change, we will update this page and the date above.</p></div></details>
+<details open><summary>Contact</summary><div class="fold"><p>Questions about these terms: <a href="mailto:contact@qcqm.com">contact@qcqm.com</a>. See also the <a href="/#privacy">privacy policy</a>.</p></div></details>
+  </div>
 
   <a class="back" href="/">← Back to V1 Check</a>
 </article>
 </main>
 
-<footer>
-  <span class="by">V1 Check by
-  <svg class="qcqm tile-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QCQM"><rect width="512" height="512" rx="115" fill="#0F1012"/><g fill="none" stroke="#F4F4F0" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#2EDACB" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg>
-  <svg class="qcqm tile-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QCQM"><rect width="512" height="512" rx="115" fill="#F4F4F0"/><g fill="none" stroke="#0F1012" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#0E9C90" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg>
-  </span>
-  <span><a href="/#support">Support</a> · <a href="/#privacy">Privacy</a> · <a href="/terms/">Terms</a> · © 2026 QCQM</span>
+<footer class="foot">
+  <p class="big-word" aria-hidden="true">V1 Check</p>
+  <p class="foot-links">By <svg class="qcqm tile-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QCQM"><rect width="512" height="512" rx="115" fill="#0F1012"/><g fill="none" stroke="#F4F4F0" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#9A9EA6" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#2EDACB" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg><svg class="qcqm tile-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QCQM"><rect width="512" height="512" rx="115" fill="#F4F4F0"/><g fill="none" stroke="#0F1012" stroke-width="26" stroke-linecap="butt" stroke-linejoin="round"><rect x="130" y="116" width="84" height="104" rx="36"/><path d="M180 190 L222 240"/></g><path d="M382 152 A36 36 0 0 0 346 116 H334 A36 36 0 0 0 298 152 V184 A36 36 0 0 0 334 220 H346 A36 36 0 0 0 382 184" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M130 405 V292 L172 354 L214 292 V405" fill="none" stroke="#5E636B" stroke-width="18" stroke-linecap="butt" stroke-linejoin="round"/><path d="M310 304 L374 344 L310 384" fill="none" stroke="#0E9C90" stroke-width="20" stroke-linecap="butt" stroke-linejoin="round"/></svg> QCQM · <a href="/#support">Support</a> · <a href="/#privacy">Privacy</a> · <a href="/terms/">Terms</a> · © 2026</p>
 </footer>
 </div>
 </body>
